@@ -271,6 +271,30 @@ footer p{color:var(--muted);max-width:34rem}
 .fine{margin-top:3rem;font-size:.85rem;color:var(--muted)}
 @media(max-width:600px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos .tall:last-child{display:none}.me{max-width:100%}nav a:not(.cta){padding:.55rem .5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status b{animation:none}.btn,.pc,.item summary .pm{transition:none}}
+/* phones only: desktop and tablet layouts are untouched */
+@media(max-width:600px){
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 6rem)}
+  /* header: name and button on one row, section links evenly spaced below */
+  header.top .wrap{position:relative;display:block;padding-top:.5rem;padding-bottom:.3rem}
+  .logo{display:flex;align-items:center;min-height:2.25rem}
+  nav{flex-wrap:nowrap;justify-content:space-between;margin:.25rem -.5rem 0}
+  nav a.cta{position:absolute;top:.5rem;right:1rem;margin:0;display:flex;align-items:center;min-height:2.25rem;padding:0 .9rem}
+  /* hero */
+  .hero .wrap{padding-top:2rem;gap:2rem}
+  h1{font-size:clamp(2.2rem,11vw,2.8rem)}
+  .hero .btns{flex-direction:column}
+  .hero .btn{justify-content:center}
+  .me img{aspect-ratio:1/1;object-position:50% 20%}
+  section{padding:3rem 0}
+  /* highlight */
+  .card{padding:1rem}
+  .phone{width:11rem}
+  .phone-frame{border-radius:1.7rem;padding:.4rem}
+  .phone-frame img{border-radius:1.35rem}
+  .phone-island{top:.7rem;height:.85rem}
+  /* swiping replaces the arrow buttons */
+  .arrows{display:none}
+}
 </style>
 </head>
 <body>
