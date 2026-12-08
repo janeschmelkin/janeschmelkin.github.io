@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Jane Schmelkin · Product Manager &amp; Human Factors Engineer</title>
-<meta content="A personal portfolio website for a product manager and human factors engineer who works on a live mobile game. Dark charcoal arcade-style look with one bright mint-green accent and a single bold sans font. It opens on a statement headline, then sections for a highlighted product role, a TEDx talk with stage photos, swipeable project cards, a numbered list of case studies that expand including a freelance web design studio,  experience and a small keep-the-planet-cool mini game. Like a modern product designer or PM portfolio." name="claude:search"/>
+<meta content="A personal portfolio website for a product manager and human factors engineer who works on a live mobile game. Dark charcoal arcade-style look with one bright mint-green accent and a single bold sans font. It opens on a statement headline, then sections for a highlighted product role, a TEDx talk with stage photos, swipeable project cards, a numbered list of case studies that expand including a freelance web design studio,  experience. Like a modern product designer or PM portfolio." name="claude:search"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -13,7 +13,7 @@
 /*
 VOICE   bold, friendly, game-studio confident; one voice, no decoration for its own sake
 IDEA    an arcade cabinet at night: charcoal housing, one bright mint green that marks what matters
-PICTURE the statement headline with its green payoff, the headshot, and the playable 2.5° mini game
+PICTURE the statement headline with its green payoff, and the headshot
 COLOUR  charcoal #15161b, raised #1f2027, lines #2e2f38, warm white #f5f3ee, grey #a3a3ad; one accent: mint green #3ee08f
 TYPE    Space Grotesk only, four sizes; weight and the green do the emphasis
 */
@@ -155,6 +155,16 @@ h1 .glow{color:var(--accent)}
 .tedx-hero{margin:0 0 1.75rem;border-radius:18px;overflow:hidden;background:#000}
 .tedx-hero img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 55%}
 @media(max-width:600px){.tedx-hero img{aspect-ratio:4/3}}
+.got-body{display:grid;gap:1.75rem 2.5rem;align-items:start}
+@media(min-width:56rem){.got-body{grid-template-columns:18rem minmax(0,1fr)}}
+.got-main .stats{margin-top:0}
+.phone{margin:0 auto;width:min(18rem,75vw)}
+.phone-frame{position:relative;aspect-ratio:9/19.5;border-radius:2.6rem;padding:.6rem;background:linear-gradient(145deg,#3a3b44,#121318 45%,#2a2b33);box-shadow:0 0 0 1px #4a4b55,inset 0 0 0 1px rgba(255,255,255,.06),0 30px 60px -25px rgba(0,0,0,.8),0 0 50px -10px rgba(62,224,143,.18)}
+.phone-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:2.05rem;background:#000}
+.phone-island{position:absolute;z-index:1;top:1.15rem;left:50%;transform:translateX(-50%);width:32%;height:1.35rem;border-radius:999px;background:#000}
+.phone-frame::before,.phone-frame::after{content:"";position:absolute;width:3px;border-radius:2px;background:#3a3b44}
+.phone-frame::before{left:-3px;top:22%;height:12%}
+.phone-frame::after{right:-3px;top:28%;height:16%}
 /* polish: galleries + prose */
 .proj{display:grid;gap:1.75rem}
 .gallery{display:grid;gap:.7rem;margin:0}
@@ -221,31 +231,6 @@ h1 .glow{color:var(--accent)}
 .client .yr{display:block;font-size:.85rem;color:var(--muted);margin-top:.2rem}
 .client p{margin:0 0 .6rem;color:#d8d6d0}
 .client a{color:var(--accent);font-weight:500}
-/* play band */
-.play{background:var(--bg2)}
-.play .wrap{display:grid;gap:2rem 3rem;align-items:center}
-@media(min-width:54rem){.play .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
-.play p{color:var(--muted);max-width:32rem}
-.mg{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.25rem;display:grid;gap:1rem}
-.mg-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.temp{font:700 clamp(2.4rem,6vw,3.3rem)/1 var(--font);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.temp small{font-size:.45em;color:var(--muted);letter-spacing:0}
-.mg-stats{font-size:.88rem;line-height:1.6;color:var(--muted);text-align:right}
-.mg-stats b{color:var(--ink)}
-.therm{position:relative;height:14px;border-radius:999px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
-.therm i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:var(--accent);transition:width .25s,background .25s}
-.therm.hot i{background:#ff6a4d}
-.scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.45rem}
-.field{position:relative;height:110px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
-.field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:#22232b;border-top:1px solid var(--line)}
-.field .sq{position:absolute;z-index:1;bottom:30%;left:6%;width:48px;height:48px;image-rendering:pixelated;transition:left .6s}
-.field .trees{position:absolute;z-index:1;left:0;right:0;bottom:30%;display:flex;justify-content:flex-end;gap:2px;padding-right:4%;font-size:1.3rem;line-height:1}
-.field .msg{position:absolute;z-index:2;inset:0;display:grid;place-items:center;text-align:center;font:600 1rem/1.4 var(--font);background:rgba(21,22,27,.75);padding:1rem}
-.field .msg[hidden]{display:none}
-.mg-btns{display:flex;gap:.6rem;flex-wrap:wrap}
-.mg-btns button{min-height:48px;padding:.7rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 .98rem/1 var(--font);cursor:pointer}
-.mg-btns button.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.mg-btns button:disabled{opacity:.4;cursor:not-allowed}
 /* speaking */
 .talk{display:grid;gap:2rem 3rem}
 @media(min-width:54rem){.talk{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
@@ -313,14 +298,14 @@ footer p{color:var(--muted);max-width:34rem}
 <a class="btn" href="#speaking">Watch my TEDx talk</a>
 </div>
 </div>
-<figure class="me"><img alt="Black and white portrait of Jane Schmelkin, smiling, seated in a dark sweater" height="819" src="img/headshot-bw.jpg" width="682"/><figcaption><span>Boston, MA</span><span>PM · HFE · CS</span></figcaption></figure>
+<figure class="me"><img alt="Black and white portrait of Jane Schmelkin, smiling, in a crewneck sweater" height="1056" src="img/headshot-sweater.jpg" width="880"/></figure>
 </div>
 </div>
 <section id="product">
 <div class="wrap">
 <p class="kicker">Highlight</p>
 <h2>Game of Thrones: <em>Conquest</em></h2>
-<p class="lede">I help run a live mobile game played around the world, using player data to decide what we build next and shipping new in-game events every week.</p><div class="gallery got-hero"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" src="img/got-hero.jpg"/><img alt="Game of Thrones: Conquest logo above a crown that is half ice, half fire" class="g-img" src="img/got-hero.jpg"/><span class="g-count">1 / 2</span></div><div class="g-thumbs"><button aria-label="Show the crown key art" aria-pressed="true" class="g-t on" data-alt="Game of Thrones: Conquest logo above a crown that is half ice, half fire" data-cap="" data-fit="" data-src="img/got-hero.jpg" type="button"><img alt="" loading="lazy" src="img/got-hero.jpg"/></button><button aria-label="Show the dragons key art" aria-pressed="false" class="g-t" data-alt="Two dragons fighting above the Game of Thrones: Conquest logo" data-cap="" data-fit="" data-src="img/got-dragons.jpg" type="button"><img alt="" loading="lazy" src="img/got-dragons.jpg"/></button></div></div>
+<p class="lede">I help run a live mobile game played around the world, using player data to decide what we build next and shipping new in-game events every week.</p><div class="gallery got-hero"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" src="img/got-hero.jpg"/><img alt="Game of Thrones: Conquest logo above a crown that is half ice, half fire" class="g-img" src="img/got-hero.jpg"/></div></div>
 <div class="card">
 <div class="role">
 <div><h3>Product Manager, Warner Bros. Games</h3><p>Boston, MA · 2024 – present</p></div>
@@ -328,19 +313,19 @@ footer p{color:var(--muted);max-width:34rem}
 <a class="btn primary" href="https://apps.apple.com/us/app/-/id1035712810" rel="noopener">App Store ↗</a>
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.wb.goog.got.conquest" rel="noopener">Google Play ↗</a>
 </div>
-</div>
-<div class="stats">
+</div><div class="got-body"><figure aria-label="Game of Thrones: Conquest key art shown on a phone screen" class="phone"><div class="phone-frame"><span aria-hidden="true" class="phone-island"></span><img alt="Two dragons fighting above the Game of Thrones: Conquest logo, shown on a phone screen" loading="lazy" src="img/got-phone.jpg"/></div></figure><div class="got-main"><div class="stats">
 <div class="stat"><b>+88%</b><span>day-3 customer conversion from weekly in-game events</span></div>
 <div class="stat"><b>+15%</b><span>player retention I contributed to</span></div>
 <div class="stat"><b>+8%</b><span>user engagement from cross-promotions</span></div>
 <div class="stat"><b>20+</b><span>data visualizations built for executives</span></div>
-</div>
-<div class="facts">
+</div><div class="facts">
 <div class="fact"><h4>The game</h4><p><em>Game of Thrones: Conquest</em> is a free-to-play mobile strategy RPG, launched in 2017, where players build kingdoms, collect heroes, raise dragons and fight in alliances. It runs as a live game, with new events every week.</p></div>
 <div class="fact"><h4>Player data to roadmap</h4><p>I analyze global player data to track retention, conversion and revenue, and use what I find to shape the product roadmap. This work contributed to a 15% increase in player retention.</p></div>
 <div class="fact"><h4>Weekly live events</h4><p>I plan and ship weekly in-game events with the Live Operations team, which raised day-3 customer conversion by 88%.</p></div>
 <div class="fact"><h4>Data for decisions</h4><p>I built more than 20 data visualizations for executives, and worked with marketing and analytics on cross-promotions that increased user engagement by 8%.</p></div>
-</div>
+</div></div></div>
+
+
 </div>
 </div>
 </section>
@@ -420,7 +405,6 @@ footer p{color:var(--muted);max-width:34rem}
 <figure><img alt="Squirrel leaping under the words I will save the planet" loading="lazy" src="img/deg-6.jpg"/><figcaption>6. “I will save the planet”</figcaption></figure>
 <figure><img alt="You Lose screen: the squirrel in front of a burning city" loading="lazy" src="img/deg-lose.jpg"/><figcaption>Lose screen: past 2.5 degrees</figcaption></figure>
 </div>
-<p style="margin-top:1rem"><a href="#play">Try a mini version below ↓</a></p>
 </div></div>
 </div>
 </details>
@@ -535,34 +519,6 @@ footer p{color:var(--muted);max-width:34rem}
 </div>
 </div>
 </section>
-<section class="play" id="play">
-<div class="wrap">
-<div>
-<p class="kicker">Take a break</p>
-<h2>Keep it under <em>2.5°</em></h2>
-<p>A tiny version of my game. The planet warms on its own. Plant trees to cool it down, and see if the squirrel can hold the line for 30 seconds.</p>
-</div>
-<div aria-label="Mini game" class="mg">
-<div class="mg-top">
-<div aria-live="off" class="temp" id="temp">1.50<small>°</small></div>
-<div class="mg-stats">Trees planted <b id="trees">0</b><br/>Time left <b id="time">30</b>s</div>
-</div>
-<div>
-<div aria-hidden="true" class="therm"><i id="bar"></i></div>
-<div aria-hidden="true" class="scale"><span>0°</span><span>point of no return: 2.5°</span></div>
-</div>
-<div class="field">
-<img alt="" class="sq" height="48" id="sq" src="img/squirrelmove1.png" width="48"/>
-<div aria-hidden="true" class="trees" id="forest"></div>
-<div class="msg" id="msg" role="status">Press Start, then plant trees to stay below 2.5°</div>
-</div>
-<div class="mg-btns">
-<button class="go" id="start" type="button">Start</button>
-<button disabled="" id="plant" type="button">🌲 Plant a tree</button>
-</div>
-</div>
-</div>
-</section>
 <section id="experience">
 <div class="wrap">
 <p class="kicker">Experience</p>
@@ -605,8 +561,8 @@ footer p{color:var(--muted);max-width:34rem}
 <a class="mail" href="mailto:janeschmelkin@gmail.com">janeschmelkin@gmail.com</a>
 <div class="links">
 <a class="btn" href="https://www.linkedin.com/in/janeschmelkin/" rel="noopener">LinkedIn ↗</a>
-<a class="btn" href="#">GitHub ↗</a>
-<a class="btn" href="#">Résumé (PDF)</a>
+<a class="btn" href="https://github.com/janeschmelkin" rel="noopener" target="_blank">GitHub ↗</a>
+<a class="btn" href="files/Jane-Schmelkin-Resume.pdf" rel="noopener" target="_blank">Résumé (PDF) ↗</a>
 </div>
 <p class="fine">© Jane Schmelkin</p>
 </div>
@@ -671,41 +627,6 @@ footer p{color:var(--muted);max-width:34rem}
     };
     if (reduce) apply(); else { img.classList.add('swap'); setTimeout(apply, 180); }
   });
-  const $ = id => document.getElementById(id);
-  const tempEl = $('temp'), bar = $('bar'), treesEl = $('trees'), timeEl = $('time'), msg = $('msg'), forest = $('forest'), sq = $('sq'), start = $('start'), plant = $('plant');
-  let t = 1.5, trees = 0, left = 30, timer = null, clock = null;
-  const draw = () => {
-    tempEl.firstChild.nodeValue = t.toFixed(2);
-    bar.style.width = Math.min(100, t / 2.5 * 100) + '%'; bar.parentNode.classList.toggle('hot', t >= 2.2);
-    treesEl.textContent = trees; timeEl.textContent = left;
-  };
-  const end = won => {
-    clearInterval(timer); clearInterval(clock); timer = clock = null;
-    plant.disabled = true; start.disabled = false; start.textContent = 'Play again';
-    msg.hidden = false;
-    msg.textContent = won ? 'You held it at ' + t.toFixed(2) + '° with ' + trees + ' trees. The squirrel thanks you!' : 'Past 2.5°. The planet overheated. Try again?';
-    start.focus();
-  };
-  start.addEventListener('click', () => {
-    t = 1.5; trees = 0; left = 30; forest.textContent = ''; sq.style.left = '6%';
-    msg.hidden = true; start.disabled = true; plant.disabled = false; draw(); plant.focus();
-    timer = setInterval(() => {
-      t += 0.035 + (30 - left) * 0.0016;
-      if (t >= 2.5) { t = 2.5; draw(); end(false); return; }
-      draw();
-    }, 250);
-    clock = setInterval(() => {
-      left -= 1; draw(); sq.style.left = (6 + (30 - left) * 2.4) + '%';
-      if (left <= 0) end(true);
-    }, 1000);
-  });
-  plant.addEventListener('click', () => {
-    if (!timer) return;
-    trees += 1; t = Math.max(0, t - 0.12);
-    if (forest.childElementCount < 14) { const s = document.createElement('span'); s.textContent = '🌲'; forest.appendChild(s); }
-    draw();
-  });
-  draw();
 }
 </script>
 </body>
