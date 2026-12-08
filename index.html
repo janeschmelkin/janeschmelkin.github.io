@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Jane Schmelkin · Product Manager &amp; Human Factors Engineer</title>
+<meta content="A personal portfolio website for a product manager and human factors engineer who works on a live mobile game. Dark charcoal arcade-style look with one bright mint-green accent and a single bold sans font. It opens on a statement headline, then sections for a highlighted product role, a TEDx talk with stage photos, swipeable project cards, a numbered list of case studies that expand including a freelance web design studio,  experience and a small keep-the-planet-cool mini game. Like a modern product designer or PM portfolio." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/*
+VOICE   bold, friendly, game-studio confident; one voice, no decoration for its own sake
+IDEA    an arcade cabinet at night: charcoal housing, one bright mint green that marks what matters
+PICTURE the statement headline with its green payoff, the headshot, and the playable 2.5° mini game
+COLOUR  charcoal #15161b, raised #1f2027, lines #2e2f38, warm white #f5f3ee, grey #a3a3ad; one accent: mint green #3ee08f
+TYPE    Space Grotesk only, four sizes; weight and the green do the emphasis
+*/
+:root{
+  color-scheme:dark;
+  --bg:#15161b; --bg2:#1a1b21; --panel:#1f2027; --line:#2e2f38; --ink:#f5f3ee; --muted:#a3a3ad;
+  --accent:#3ee08f; --accent-ink:#15161b; --soft:rgba(62,224,143,.1);
+  --font:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--font);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+i,em{font-style:normal}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+h2{font:700 clamp(2rem,4.6vw,3.1rem)/1.05 var(--font);letter-spacing:-.035em;margin:0 0 1rem;text-wrap:balance}
+h2 em{color:var(--accent)}
+.kicker{font:500 .9rem/1.3 var(--font);color:var(--muted);margin:0 0 .6rem}
+.lede{font-size:1.15rem;max-width:44rem;color:var(--muted);margin:0 0 2rem}
+section{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line)}
+section#product{border-top:1px solid var(--line)}
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:rgba(21,22,27,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem}
+.logo{font:600 1.05rem/1 var(--font);letter-spacing:-.01em;text-decoration:none}
+nav{display:flex;align-items:center;gap:.15rem;flex-wrap:wrap}
+nav a{font:500 .92rem/1 var(--font);text-decoration:none;color:var(--muted);padding:.65rem .75rem;border-radius:999px;transition:color .2s,background .2s}
+nav a:hover,nav a.on{color:var(--ink);background:var(--panel)}
+nav a.cta{background:var(--accent);color:var(--accent-ink);margin-left:.3rem;font-weight:600}
+nav a.cta:hover{background:#6be9aa}
+/* hero */
+.hero .wrap{display:grid;gap:2.5rem 3.5rem;align-items:center;padding-top:clamp(3rem,9vw,6.5rem);padding-bottom:clamp(2.5rem,6vw,4.5rem)}
+@media(min-width:54rem){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,25rem)}}
+.status{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:500 .88rem/1.3 var(--font);color:var(--ink);margin:0 0 1.5rem}
+.status b{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);animation:pulse 2.4s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,224,143,.5)}70%{box-shadow:0 0 0 8px rgba(62,224,143,0)}100%{box-shadow:0 0 0 0 rgba(62,224,143,0)}}
+h1{font:700 clamp(2.6rem,7vw,5.2rem)/1.02 var(--font);letter-spacing:-.045em;margin:0 0 1.5rem;text-wrap:balance}
+h1 .glow{color:var(--accent)}
+.hero p.sub{max-width:36rem;font-size:1.15rem;color:var(--muted);margin:0 0 2rem}
+.hero p.sub em{color:var(--ink);font-weight:500}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.4rem;min-height:46px;padding:.7rem 1.25rem;border-radius:999px;text-decoration:none;font:500 .98rem/1.2 var(--font);border:1px solid var(--line);background:transparent;color:var(--ink);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover{background:#6be9aa}
+.me{margin:0;justify-self:start;width:100%;max-width:25rem;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.me img{width:100%;aspect-ratio:5/6;object-fit:cover}
+.me figcaption{font:500 .82rem/1 var(--font);color:var(--muted);padding:.75rem .9rem;display:flex;justify-content:space-between}
+/* highlight */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(1.2rem,3vw,2rem)}
+.role{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.role h3{font:700 1.4rem/1.2 var(--font);letter-spacing:-.02em;margin:0}
+.role p{margin:.25rem 0 0;color:var(--muted);font-size:.92rem}
+.stats{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));margin:1.5rem 0 .5rem}
+.stat{border-radius:14px;padding:1.2rem 1.2rem 1rem;background:var(--bg);border:1px solid var(--line)}
+.stat b{display:block;font:700 clamp(2.2rem,5vw,3rem)/1 var(--font);letter-spacing:-.04em;color:var(--accent)}
+.stat span{display:block;margin-top:.55rem;font-size:.92rem;color:var(--muted)}
+.facts{display:grid;margin-top:1rem}
+.fact{display:grid;gap:.4rem 2rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+@media(min-width:48rem){.fact{grid-template-columns:14rem minmax(0,1fr)}}
+.fact h4{font:600 .82rem/1.4 var(--font);letter-spacing:.02em;color:var(--accent);margin:.2rem 0 0}
+.fact p{margin:0;color:#d8d6d0}
+/* project cards */
+.cards-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.arrows{display:flex;gap:.5rem}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 1.05rem/1 var(--font);cursor:pointer}
+.arrows button:hover{border-color:var(--accent);color:var(--accent)}
+.cards{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .25rem 1rem;scrollbar-width:thin;scrollbar-color:var(--line) transparent;cursor:grab}
+.cards.drag{cursor:grabbing;scroll-snap-type:none}
+.pc{flex:0 0 min(78%,21rem);scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}
+.pc:hover{transform:translateY(-4px);border-color:var(--accent)}
+.pc .pic{aspect-ratio:4/3;background:var(--bg2);overflow:hidden;position:relative}
+.pc .pic img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pc .pic.type{display:flex;align-items:flex-end;padding:1.2rem;font:700 1.75rem/1.1 var(--font);letter-spacing:-.03em;color:var(--accent)}
+.pc .pic.code{background:var(--bg);color:var(--muted);font:500 .9rem/1.8 var(--font);padding:1.1rem}
+.pc .pic.code em{color:var(--accent)}
+.pc .meta{padding:1rem 1.1rem 1.2rem}
+.pc .tag{font:500 .82rem/1.3 var(--font);color:var(--muted)}
+.pc b{display:block;font:600 1.2rem/1.25 var(--font);letter-spacing:-.015em;margin-top:.3rem}
+.pc .n{font:500 .82rem/1 var(--font);color:var(--accent);float:right}
+/* numbered list */
+.list{border-top:1px solid var(--ink);margin-top:2.5rem}
+.item{border-bottom:1px solid var(--line)}
+.item summary{list-style:none;display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;gap:.5rem 1rem;align-items:center;padding:1.25rem .25rem;cursor:pointer}
+.item summary::-webkit-details-marker{display:none}
+.item summary .no{font:600 .92rem/1 var(--font);color:var(--accent)}
+.item summary .t{font:600 clamp(1.15rem,2.6vw,1.55rem)/1.2 var(--font);letter-spacing:-.02em}
+.item summary .t small{display:block;font:400 .85rem/1.4 var(--font);color:var(--muted);letter-spacing:0;margin-top:.3rem}
+.item summary .pm{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 1.2rem/1 var(--font);color:var(--ink);transition:transform .25s,background .25s,color .25s}
+.item[open] summary .pm{transform:rotate(45deg);background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.item summary:hover .t{color:var(--accent)}
+.item .inner{padding:0 .25rem 2rem 4.2rem}
+@media(max-width:600px){.item .inner{padding-left:.25rem}.item summary{grid-template-columns:2.4rem minmax(0,1fr) auto}}
+.inner>p{margin:0 0 1rem;color:#d8d6d0}
+.inner ul{padding-left:1.1rem;margin:0 0 1rem;color:#d8d6d0}
+.inner li{margin-bottom:.45rem}
+.inner li::marker{color:var(--accent)}
+.inner a{color:var(--accent);font-weight:500;text-underline-offset:3px}
+.inner h4{font:600 1.05rem/1.3 var(--font);margin:1.5rem 0 .5rem}
+.shots{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));margin:1rem 0 0}
+.shots figure{margin:0}
+.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.shots img.fit{object-fit:contain;background:#fff}
+.shots figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.tiles{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:0 0 1.25rem}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.tile b{display:block;font:600 1rem/1.3 var(--font)}
+.tile span{color:var(--muted);font-size:.9rem}
+.game-cover{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:0 0 1.25rem;max-width:46rem;width:100%}
+.loop{list-style:none;padding:0!important;display:grid;gap:.55rem}
+.loop li{display:flex;gap:.7rem;align-items:flex-start}
+.key{flex:none;min-width:2.6rem;text-align:center;font:600 .82rem/1 var(--font);padding:.45rem .5rem;border-radius:7px;border:1px solid var(--line);border-bottom-width:3px;background:var(--panel);color:var(--ink);margin-top:.15rem}
+.strip-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1.5rem 0 .6rem;flex-wrap:wrap}
+.strip-head h4{margin:0}
+.strip{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.strip figure{flex:0 0 min(80%,22rem);scroll-snap-align:start;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.strip figcaption{padding:.55rem .8rem;font-size:.88rem;color:var(--muted)}
+.code-list{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:0}
+.cc{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cc .file{font:500 .82rem/1 var(--font);color:var(--accent);padding:.65rem .9rem;border-bottom:1px solid var(--line)}
+.cc b{display:block;font:600 1.05rem/1.2 var(--font);padding:.8rem .9rem 0}
+.cc small{display:block;font-size:.82rem;color:var(--muted);padding:.2rem .9rem .4rem}
+.cc p{margin:0 .9rem .9rem;font-size:.94rem;color:#d8d6d0}
+/* feature images */
+.split{display:grid;gap:1.5rem}
+.split>div{min-width:0}
+.feature{margin:0;order:-1}
+.feature img{width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
+.feature img.fit{background:#fff;object-fit:contain}
+.feature.logo img{object-fit:contain;height:clamp(180px,24vw,280px)}
+.feature figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.inner p,.inner ul{max-width:62rem}
+.client.stack{grid-template-columns:minmax(0,1fr)!important}
+.tedx-hero{margin:0 0 1.75rem;border-radius:18px;overflow:hidden;background:#000}
+.tedx-hero img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 55%}
+@media(max-width:600px){.tedx-hero img{aspect-ratio:4/3}}
+/* polish: galleries + prose */
+.proj{display:grid;gap:1.75rem}
+.gallery{display:grid;gap:.7rem;margin:0}
+.g-stage{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0e0f13;aspect-ratio:2/1;isolation:isolate}
+.g-blur{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(30px) brightness(.4) saturate(1.1);z-index:-1;transition:opacity .3s}
+.g-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.g-img.swap{opacity:0}
+.g-count{position:absolute;right:.75rem;bottom:.75rem;background:rgba(21,22,27,.78);color:var(--ink);font-size:.78rem;font-weight:500;padding:.3rem .65rem;border-radius:999px}
+.g-cap{margin:0;color:var(--muted);font-size:.9rem;min-height:1.3em}
+.g-thumbs{display:flex;gap:.6rem;overflow-x:auto;padding:.2rem .1rem .4rem;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.g-t{flex:0 0 auto;width:108px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:2px solid var(--line);padding:0;background:var(--panel);cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s,transform .2s}
+.g-t img{display:block;width:100%;height:100%;object-fit:cover}
+.g-t:hover{opacity:.9;transform:translateY(-1px)}
+.g-t.on{border-color:var(--accent);opacity:1}
+.gallery.logo .g-stage{aspect-ratio:auto;height:clamp(150px,20vw,220px);border:0}
+.gallery.tedx{margin-bottom:2.25rem}
+.gallery.got-hero{margin:0 0 1.5rem}
+.gallery.got-hero .g-stage{aspect-ratio:auto;height:clamp(220px,36vw,420px);background:#05060a}
+.gallery.got-hero .g-blur{filter:blur(40px) brightness(.55) saturate(1.3)}
+.gallery.got-hero .g-img{position:absolute;inset:0;margin:auto;width:auto;max-width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.gallery.tedx .g-stage{aspect-ratio:2/1}
+@media(max-width:600px){.g-stage,.gallery.tedx .g-stage{aspect-ratio:4/3}.g-t{width:80px}}
+.prose{display:grid;grid-template-columns:minmax(0,1fr);column-gap:2.5rem;max-width:66rem}
+.prose>*{margin-top:0}
+.prose>h4{font:600 .82rem/1.4 var(--font);letter-spacing:.02em;color:var(--accent);margin:1.1rem 0 .4rem}
+.prose>p,.prose>ul{margin:0 0 1rem}
+.prose>.lead{font-size:1.15rem;line-height:1.6;color:var(--ink);margin-bottom:1.5rem}
+@media(min-width:56rem){
+  .prose:has(>h4){grid-template-columns:10rem minmax(0,1fr)}
+  .prose:has(>h4)>*{grid-column:2}
+  .prose:has(>h4)>h4{grid-column:1;margin:.2rem 0 0}
+  .prose:has(>h4)>.lead,.prose>.tiles,.prose>.strip,.prose>.strip-head,.prose>.code-list{grid-column:1/-1}
+}
+.prose:not(:has(>h4))>.lead{font-size:1.0625rem;color:#d8d6d0;margin-bottom:1rem}
+.client.stack{display:block;padding:2rem 0;border-top:1px solid var(--line)}
+.client.stack>div:first-child{margin-bottom:1.25rem}
+.client.stack h5{font-size:1.25rem}
+.talk{grid-template-columns:minmax(0,1fr)}
+@media(min-width:54rem){.talk{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+.talk-side .note{margin-top:0}
+.kicker{display:inline-flex;align-items:center;gap:.5rem}
+.kicker::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
+.item .inner{padding-bottom:2.75rem}
+.item summary{transition:background .2s}
+.item summary:hover{background:rgba(255,255,255,.02)}
+/* Playground Web Co. */
+.pg-mark{width:40px;height:40px;flex:none}
+.pg-logo{display:inline-flex;align-items:center;gap:.65rem;font:700 1.35rem/1 var(--font);letter-spacing:-.03em}
+.pg-logo span{font-weight:400;color:var(--muted)}
+.pc .pic.brand{display:flex;flex-direction:column;justify-content:space-between;padding:1.3rem;background:var(--bg)}
+.pc .pic.brand .pg-mark{width:56px;height:56px}
+.pc .pic.brand p{margin:0;font:700 1.55rem/1.1 var(--font);letter-spacing:-.03em}
+.pc .pic.brand p span{color:var(--accent)}
+.pg{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(1.1rem,3vw,1.6rem);margin:0 0 1.5rem;display:grid;gap:1.25rem}
+@media(min-width:54rem){.pg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.pg h4{margin:.9rem 0 .35rem}
+.pg p{margin:0;color:#d8d6d0}
+.svc{display:flex;flex-wrap:wrap;gap:.45rem}
+.svc span{font-size:.88rem;padding:.45rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.client{display:grid;gap:.4rem 2rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+@media(min-width:48rem){.client{grid-template-columns:14rem minmax(0,1fr)}}
+.client h5{font:600 1.1rem/1.25 var(--font);margin:0}
+.client .role{display:block;margin:.3rem 0 0;font-size:.88rem;color:var(--accent)}
+.client .yr{display:block;font-size:.85rem;color:var(--muted);margin-top:.2rem}
+.client p{margin:0 0 .6rem;color:#d8d6d0}
+.client a{color:var(--accent);font-weight:500}
+/* play band */
+.play{background:var(--bg2)}
+.play .wrap{display:grid;gap:2rem 3rem;align-items:center}
+@media(min-width:54rem){.play .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.play p{color:var(--muted);max-width:32rem}
+.mg{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.25rem;display:grid;gap:1rem}
+.mg-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.temp{font:700 clamp(2.4rem,6vw,3.3rem)/1 var(--font);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.temp small{font-size:.45em;color:var(--muted);letter-spacing:0}
+.mg-stats{font-size:.88rem;line-height:1.6;color:var(--muted);text-align:right}
+.mg-stats b{color:var(--ink)}
+.therm{position:relative;height:14px;border-radius:999px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.therm i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:var(--accent);transition:width .25s,background .25s}
+.therm.hot i{background:#ff6a4d}
+.scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.45rem}
+.field{position:relative;height:110px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:#22232b;border-top:1px solid var(--line)}
+.field .sq{position:absolute;z-index:1;bottom:30%;left:6%;width:48px;height:48px;image-rendering:pixelated;transition:left .6s}
+.field .trees{position:absolute;z-index:1;left:0;right:0;bottom:30%;display:flex;justify-content:flex-end;gap:2px;padding-right:4%;font-size:1.3rem;line-height:1}
+.field .msg{position:absolute;z-index:2;inset:0;display:grid;place-items:center;text-align:center;font:600 1rem/1.4 var(--font);background:rgba(21,22,27,.75);padding:1rem}
+.field .msg[hidden]{display:none}
+.mg-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.mg-btns button{min-height:48px;padding:.7rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 .98rem/1 var(--font);cursor:pointer}
+.mg-btns button.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mg-btns button:disabled{opacity:.4;cursor:not-allowed}
+/* speaking */
+.talk{display:grid;gap:2rem 3rem}
+@media(min-width:54rem){.talk{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.talk h3{font:700 1.55rem/1.2 var(--font);letter-spacing:-.025em;margin:0 0 1rem}
+.talk h3 em{color:var(--muted);font-weight:500}
+.talk p{margin:0 0 1rem;color:#d8d6d0}
+.photos{display:grid;gap:.6rem;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.photos figure{margin:0;border-radius:14px;overflow:hidden;background:#000}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos .wide{grid-column:1/-1;aspect-ratio:3/2}
+.photos .tall{aspect-ratio:2/3}
+.note{margin-top:1.25rem;padding:1rem 1.2rem;border:1px dashed var(--line);border-radius:14px;background:var(--panel)}
+.note b{font-weight:600}
+.note p{margin:.25rem 0 0;color:var(--muted)}
+/* experience */
+.exp{border-top:1px solid var(--ink)}
+.job{display:grid;gap:.4rem 2rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+@media(min-width:48rem){.job{grid-template-columns:11rem minmax(0,1fr) minmax(0,1.5fr)}}
+.job .when{font-size:.9rem;line-height:1.5;color:var(--muted)}
+.job h3{font:700 1.3rem/1.2 var(--font);letter-spacing:-.02em;margin:0}
+.job .what{font-size:1rem;color:var(--accent);margin:.25rem 0 0}
+.job ul{margin:0;padding-left:1.1rem;color:#d8d6d0}
+.job li{margin-bottom:.45rem}
+.job li::marker{color:var(--accent)}
+.job p{margin:0;color:#d8d6d0}
+.job a{color:var(--accent);font-weight:500}
+.skills{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:2.5rem 0 0}
+.skills>div{border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;background:var(--panel)}
+.skills dt{font-weight:600;margin-bottom:.35rem}
+.skills dd{margin:0;color:var(--muted);font-size:.95rem}
+.aside{margin-top:2rem;color:var(--muted)}
+/* footer */
+footer{padding:clamp(4rem,9vw,7rem) 0 3rem;border-top:1px solid var(--line);background:var(--bg2)}
+footer h2{font-size:clamp(2.6rem,8vw,5.2rem)}
+footer p{color:var(--muted);max-width:34rem}
+.mail{display:inline-block;font:700 clamp(1.1rem,4vw,2.1rem)/1.2 var(--font);letter-spacing:-.02em;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);word-break:break-all;margin:.5rem 0 2rem}
+.links{display:flex;gap:.6rem;flex-wrap:wrap}
+.fine{margin-top:3rem;font-size:.85rem;color:var(--muted)}
+@media(max-width:600px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos .tall:last-child{display:none}.me{max-width:100%}nav a:not(.cta){padding:.55rem .5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status b{animation:none}.btn,.pc,.item summary .pm{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#top">Jane Schmelkin</a>
+<nav aria-label="Main">
+<a data-for="product" href="#product">Product</a>
+<a data-for="speaking" href="#speaking">Speaking</a>
+<a data-for="work" href="#work">Work</a>
+<a data-for="experience" href="#experience">Experience</a>
+<a class="cta" href="#contact">Get in touch</a>
+</nav>
+</div>
+</header>
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<div>
+<p class="status"><b></b>Product Manager · Warner Bros. Games</p>
+<h1>I turn data and user research into <span class="glow">products people enjoy.</span></h1>
+<p class="sub">I’m a product manager working on the live mobile game <em>Game of Thrones: Conquest</em>. With a background in human factors engineering and computer science, I analyze player data, design with real users in mind, and build working prototypes myself.</p>
+<div class="btns">
+<a class="btn primary" href="#product">See my product work →</a>
+<a class="btn" href="#speaking">Watch my TEDx talk</a>
+</div>
+</div>
+<figure class="me"><img alt="Black and white portrait of Jane Schmelkin, smiling, seated in a dark sweater" height="819" src="img/headshot-bw.jpg" width="682"/><figcaption><span>Boston, MA</span><span>PM · HFE · CS</span></figcaption></figure>
+</div>
+</div>
+<section id="product">
+<div class="wrap">
+<p class="kicker">Highlight</p>
+<h2>Game of Thrones: <em>Conquest</em></h2>
+<p class="lede">I help run a live mobile game played around the world, using player data to decide what we build next and shipping new in-game events every week.</p><div class="gallery got-hero"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" src="img/got-hero.jpg"/><img alt="Game of Thrones: Conquest logo above a crown that is half ice, half fire" class="g-img" src="img/got-hero.jpg"/><span class="g-count">1 / 2</span></div><div class="g-thumbs"><button aria-label="Show the crown key art" aria-pressed="true" class="g-t on" data-alt="Game of Thrones: Conquest logo above a crown that is half ice, half fire" data-cap="" data-fit="" data-src="img/got-hero.jpg" type="button"><img alt="" loading="lazy" src="img/got-hero.jpg"/></button><button aria-label="Show the dragons key art" aria-pressed="false" class="g-t" data-alt="Two dragons fighting above the Game of Thrones: Conquest logo" data-cap="" data-fit="" data-src="img/got-dragons.jpg" type="button"><img alt="" loading="lazy" src="img/got-dragons.jpg"/></button></div></div>
+<div class="card">
+<div class="role">
+<div><h3>Product Manager, Warner Bros. Games</h3><p>Boston, MA · 2024 – present</p></div>
+<div class="btns">
+<a class="btn primary" href="https://apps.apple.com/us/app/-/id1035712810" rel="noopener">App Store ↗</a>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.wb.goog.got.conquest" rel="noopener">Google Play ↗</a>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b>+88%</b><span>day-3 customer conversion from weekly in-game events</span></div>
+<div class="stat"><b>+15%</b><span>player retention I contributed to</span></div>
+<div class="stat"><b>+8%</b><span>user engagement from cross-promotions</span></div>
+<div class="stat"><b>20+</b><span>data visualizations built for executives</span></div>
+</div>
+<div class="facts">
+<div class="fact"><h4>The game</h4><p><em>Game of Thrones: Conquest</em> is a free-to-play mobile strategy RPG, launched in 2017, where players build kingdoms, collect heroes, raise dragons and fight in alliances. It runs as a live game, with new events every week.</p></div>
+<div class="fact"><h4>Player data to roadmap</h4><p>I analyze global player data to track retention, conversion and revenue, and use what I find to shape the product roadmap. This work contributed to a 15% increase in player retention.</p></div>
+<div class="fact"><h4>Weekly live events</h4><p>I plan and ship weekly in-game events with the Live Operations team, which raised day-3 customer conversion by 88%.</p></div>
+<div class="fact"><h4>Data for decisions</h4><p>I built more than 20 data visualizations for executives, and worked with marketing and analytics on cross-promotions that increased user engagement by 8%.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="speaking">
+<div class="wrap">
+<p class="kicker">Speaking</p>
+<h2>On the <em>TEDx</em> stage</h2>
+<div class="gallery tedx"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" loading="lazy" src="img/tedx-1.jpg"/><img alt="Jane on the TEDxTufts stage beside a slide showing a timeline of toys and games" class="g-img" loading="lazy" src="img/tedx-1.jpg"/><span class="g-count">1 / 4</span></div><p class="g-cap">On the TEDxTufts stage</p><div class="g-thumbs"><button aria-label="Show On the TEDxTufts stage" aria-pressed="true" class="g-t on" data-alt="Jane on the TEDxTufts stage beside a slide showing a timeline of toys and games" data-cap="On the TEDxTufts stage" data-fit="" data-src="img/tedx-1.jpg" type="button"><img alt="" loading="lazy" src="img/tedx-1.jpg"/></button><button aria-label="Show Mid-talk" aria-pressed="false" class="g-t" data-alt="Jane speaking on the red TEDx carpet" data-cap="Mid-talk" data-fit="" data-src="img/tedx-2.jpg" type="button"><img alt="" loading="lazy" src="img/tedx-2.jpg"/></button><button aria-label="Show Telling a story" aria-pressed="false" class="g-t" data-alt="Jane smiling mid-talk on stage" data-cap="Telling a story" data-fit="" data-src="img/tedx-4.jpg" type="button"><img alt="" loading="lazy" src="img/tedx-4.jpg"/></button><button aria-label="Show The full stage" aria-pressed="false" class="g-t" data-alt="Wide shot of the TEDxTufts stage with a childhood photo on screen" data-cap="The full stage" data-fit="" data-src="img/tedx-3.jpg" type="button"><img alt="" loading="lazy" src="img/tedx-3.jpg"/></button></div></div>
+<div class="talk">
+<div>
+<h3>The Power of Play: <em>How Fun Fuels a Better World</em></h3>
+<p>In March 2025, I gave this talk at TEDxTufts, whose theme that year was “Catalyst: The Power of a Single Spark.” We tend to treat play as childish, or as the opposite of work. I argue that making room for it in our daily routines, at work and outside it, sparks creativity, collaboration and empathy, and improves our well-being.</p>
+<p>The talk draws on research and experience from human factors engineering, game design and everyday life. TEDx Talks published it on its official YouTube channel in July 2025, and it has passed 1,000 views.</p>
+<p>It’s the same belief behind my work in games and my lifelong love of LEGO: people do their best thinking when they’re enjoying themselves.</p>
+<div class="btns"><a class="btn primary" href="https://www.youtube.com/watch?v=zwo92dbKuMg" rel="noopener">Watch on YouTube ↗</a></div>
+</div>
+<div class="talk-side"><div class="note"><b>Related research: “Prioritizing Play: The Essential Role of Play in Learning, Wellness, and Inclusivity”</b><p>A research paper I wrote at Tufts in spring 2024 on how play benefits learning, the workplace, social inclusion and health, for adults as well as children.</p><p style="margin-top:.75rem"><a class="btn" href="files/Schmelkin-Prioritizing-Play.pdf" rel="noopener" target="_blank">Read the paper (PDF) ↗</a></p></div></div></div>
+</div>
+</section>
+<section id="work">
+<div class="wrap">
+<div class="cards-head">
+<div><p class="kicker">Selected work</p><h2>Things I’ve <em>made</em></h2></div>
+<div class="arrows"><button aria-label="Previous projects" data-dir="-1" data-strip="cards" type="button">←</button><button aria-label="Next projects" data-dir="1" data-strip="cards" type="button">→</button></div>
+</div>
+<div aria-label="Project cards, swipe or drag to explore" class="cards" id="cards" tabindex="0">
+<a class="pc" href="#fid"><div class="pic"><img alt="" loading="lazy" src="img/cover-fidelity.svg"/></div><div class="meta"><span class="n">001</span><span class="tag">Capstone · Usage analytics · UX</span><b>Tufts × Fidelity Investments</b></div></a>
+<a class="pc" href="#p1"><div class="pic"><img alt="" loading="lazy" src="img/deg-title.jpg"/></div><div class="meta"><span class="n">002</span><span class="tag">Game · Unity</span><b>2.5 Degrees</b></div></a>
+<a class="pc" href="#p2"><div class="pic"><img alt="" loading="lazy" src="img/cover-recirclable.jpg"/></div><div class="meta"><span class="n">003</span><span class="tag">UX research · Product design</span><b>Redesigning Recirclable</b></div></a>
+<a class="pc" href="#p3"><div class="pic"><img alt="" loading="lazy" src="img/sander-final.jpg"/></div><div class="meta"><span class="n">004</span><span class="tag">Hardware · Co-design</span><b>Assistive technology designs</b></div></a>
+<a class="pc" href="#p6"><div class="pic brand"><svg aria-hidden="true" class="pg-mark" viewbox="0 0 40 40"><rect fill="#3ee08f" height="40" rx="11" width="40"></rect><path d="M16 12.5 28.5 20 16 27.5Z" fill="#15161b" stroke="#15161b" stroke-linejoin="round" stroke-width="3"></path></svg><p>Websites that are <span>fun to use.</span></p></div><div class="meta"><span class="n">005</span><span class="tag">Freelance web design</span><b>Playground Web Co.</b></div></a>
+<a class="pc" href="#p8"><div class="pic"><img alt="" loading="lazy" src="img/vw-furniture.jpg" style="object-fit:contain;background:#fff"/></div><div class="meta"><span class="n">006</span><span class="tag">CAD · Vectorworks</span><b>Interior design</b></div></a>
+<a class="pc" href="#p9"><div class="pic"><img alt="" loading="lazy" src="img/tree-done.jpg"/></div><div class="meta"><span class="n">007</span><span class="tag">Making · Design and build</span><b>Treehouse</b></div></a>
+<a class="pc" href="#p10"><div class="pic code"><em>$</em> make MetroSim<br/><em>$</em> make zap<br/><em>$</em> make CalcYouLater<br/><em>$</em> ./gerp</div><div class="meta"><span class="n">008</span><span class="tag">Code · C++</span><b>Data structures projects</b></div></a>
+</div>
+<div class="list">
+<details class="item" id="fid">
+<summary><span class="no">001</span><span class="t">Tufts × Fidelity Investments capstone<small>Senior human factors capstone · 2025 · Usage analytics, UX research</small></span><span aria-hidden="true" class="pm">+</span></summary>
+<div class="inner">
+<div class="proj"><div class="gallery logo"><div class="g-stage" style="background:#368728"><img alt="Fidelity Investments logo" class="g-img" loading="lazy" src="img/cover-fidelity.svg"/></div></div><div class="prose">
+<p class="lead">For my senior human factors capstone at Tufts, I worked on a team of four with Fidelity Investments over a semester. Fidelity asked us to understand how people actually use one of its web-based tools and where the experience could be better. Because the project is confidential, I’m sharing it in broad terms.</p>
+<h4>What we did</h4>
+<ul>
+<li>Analyzed the tool’s usage data, quantitative and qualitative, to see which pages people use, how long they spend there and how they move between pages.</li>
+<li>Built interactive dashboards in Looker Studio so the client could filter the data by time frame, page and user group.</li>
+<li>Mapped the most common navigation paths users take from the tool’s main dashboard.</li>
+<li>Met with the Fidelity team every two weeks to present findings and agree on next steps.</li>
+</ul>
+<h4>What we found</h4>
+<p>Users mostly followed the workflows the team expected, which confirmed the core design. We also found signs of friction: some pages were hard to discover, and some roundabout navigation pointed to chances to simplify the menus.</p>
+<h4>What we delivered</h4>
+<p>A usage analysis dashboard, a prioritized list of recommendations and features, and guidance on which data would make future analysis more useful.</p>
+</div></div>
+</div>
+</details>
+<details class="item" id="p1">
+<summary><span class="no">002</span><span class="t">2.5 Degrees, a climate game<small>Game · Unity, C#</small></span><span aria-hidden="true" class="pm">+</span></summary>
+<div class="inner">
+<div class="proj"><div class="gallery"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" loading="lazy" src="img/deg-title.jpg"/><img alt="2.5 Degrees title screen: a pixel-art squirrel leaps past a forest, mountains and a city skyline" class="g-img" loading="lazy" src="img/deg-title.jpg"/></div><p class="g-cap">Title screen</p></div><div class="prose">
+<p class="lead">A game I built about a squirrel traveling through multiple biomes. The goal is to keep the Earth’s temperature from rising past 2.5 degrees, the point of no return.</p>
+<p>2.5 Degrees is a 2D platformer made in Unity with C#. You play as a squirrel crossing a forest, a frozen landscape, a city and a beach, each changed by a warming climate. A comic opens the game: the squirrel finds the forest empty, the ice melting, the trees replaced by “scary giants,” and garbage on the beach, and decides to save the planet. If the temperature passes 2.5 degrees, you lose. A tutorial teaches each control in context before the main levels begin.</p>
+<h4>How you play</h4>
+<ul class="loop">
+<li><span class="key">Q</span><span>Plant trees to lower the global temperature</span></li>
+<li><span class="key">!</span><span>Watch the gauge: the temperature also rises on its own</span></li>
+<li><span class="key">A·D</span><span>Run, jump and climb ladders through each biome</span></li>
+<li><span class="key">E</span><span>Collect acorns and eat them to regain health</span></li>
+<li><span class="key">↑</span><span>Reach the treehouse to move on to the next level</span></li>
+</ul>
+<div class="strip-head"><h4>The opening comic</h4><div class="arrows"><button aria-label="Previous panel" data-dir="-1" data-strip="comic" type="button">←</button><button aria-label="Next panel" data-dir="1" data-strip="comic" type="button">→</button></div></div>
+<div aria-label="Comic panels from 2.5 Degrees" class="strip" id="comic" tabindex="0">
+<figure><img alt="Squirrel alone in a forest: Hello? Where is everyone?" loading="lazy" src="img/deg-1.jpg"/><figcaption>1. The forest is empty</figcaption></figure>
+<figure><img alt="Squirrel on snow below mountains: Oh no! Why is all of the ice melting?" loading="lazy" src="img/deg-2.jpg"/><figcaption>2. The ice is melting</figcaption></figure>
+<figure><img alt="Squirrel facing a city skyline and a man: Where are all of the trees? And who are these scary giants?" loading="lazy" src="img/deg-3.jpg"/><figcaption>3. The trees are gone</figcaption></figure>
+<figure><img alt="Squirrel on a beach next to garbage bags: Ew, what's all the garbage on the beach" loading="lazy" src="img/deg-4.jpg"/><figcaption>4. Garbage on the beach</figcaption></figure>
+<figure><img alt="Squirrel running from a burning forest: Ahhh, the planet is overheating!" loading="lazy" src="img/deg-5.jpg"/><figcaption>5. The planet is overheating</figcaption></figure>
+<figure><img alt="Squirrel leaping under the words I will save the planet" loading="lazy" src="img/deg-6.jpg"/><figcaption>6. “I will save the planet”</figcaption></figure>
+<figure><img alt="You Lose screen: the squirrel in front of a burning city" loading="lazy" src="img/deg-lose.jpg"/><figcaption>Lose screen: past 2.5 degrees</figcaption></figure>
+</div>
+<p style="margin-top:1rem"><a href="#play">Try a mini version below ↓</a></p>
+</div></div>
+</div>
+</details>
+<details class="item" id="p2">
+<summary><span class="no">003</span><span class="t">Redesigning Recirclable<small>UX research · Product design · Tufts Human Factors Product Design</small></span><span aria-hidden="true" class="pm">+</span></summary>
+<div class="inner">
+<div class="proj"><div class="gallery logo"><div class="g-stage" style="background:#00979e"><img alt="Recirclable logo" class="g-img" loading="lazy" src="img/cover-recirclable.jpg"/></div></div><div class="prose">
+<p class="lead">A reusable take-out container service in Boston had users who downloaded the app and never came back. Our team researched why, then designed four fixes and tested them.</p>
+<div class="tiles">
+<div class="tile"><b>App badges</b><span>Rewards, plus a yearly recap called Recirclable Packaged</span></div>
+<div class="tile"><b>Owner postcard</b><span>Explains the program to restaurant owners</span></div>
+<div class="tile"><b>Instagram campaign</b><span>Practical reasons to reuse</span></div>
+<div class="tile"><b>Staff tip sheet</b><span>One routine for every restaurant</span></div>
+</div>
+<h4>The challenge</h4>
+<p>Recirclable lends durable take-out containers that customers can return to any partner restaurant, about 10 around Boston at the time. The founders had two problems: people downloaded the app but didn’t keep using it, and the service wasn’t reaching new audiences. Our team of four worked with them for a semester in Tufts’ Human Factors Product Design course.</p>
+<h4>My role</h4>
+<p>I was the team’s research manager. I planned the user research, interviewed restaurant owners, and helped build personas and analyze the app against Nielsen’s ten usability heuristics.</p>
+<h4>Research</h4>
+<p>We interviewed four groups (restaurant owners, restaurant staff, middle-aged customers and college students) and wrote a persona for each. College students filled out a survey before their interviews to reduce social desirability bias.</p>
+<h4>What we learned</h4>
+<ul>
+<li>Owners liked the environmental benefits but worried about workflow, staff training and sanitation. The pitch needed to show that Recirclable handles the logistics.</li>
+<li>Staff were wary of new steps and of advertising the service alone. Customers noticed that every restaurant handled pickup and returns differently.</li>
+<li>Current users liked the app as it was, so we added to it instead of redesigning it.</li>
+<li>College students worried about late fees and the time it takes to return containers, especially without a car.</li>
+</ul>
+<h4>What we designed</h4>
+<p>All four deliverables followed the seven principles of universal design. The app features were prototyped in Figma, and “Recirclable Packaged” was inspired by Spotify Wrapped.</p>
+<h4>Testing and results</h4>
+<p>In app testing, users completed 7 of 8 tasks with a 100% success rate. The one exception, finding how many containers they had used, took one tester a long time. They rated the badges 4 out of 5 and Packaged 4.25 out of 5 for how excited they made them about reuse. For the postcard, we asked people to explain it back to us. They understood it, but some icons and the reading order confused them.</p>
+<p>We changed it in response: shinier badges, a “Share with friends” prompt and an anniversary-based timeline for Packaged, a computer icon for ordering online and numbered steps on the postcard, and a tip sheet redesigned as a postcard that sits on the register, with QR codes linking the app, website and ordering.</p>
+<h4>What I’d do differently</h4>
+<p>It took our team a while to agree on our main goal. Next time I’d start field research earlier and set clear deliverables sooner. <a href="https://www.recirclable.com/">Visit Recirclable</a></p>
+</div></div>
+</div>
+</details>
+<details class="item" id="p3">
+<summary><span class="no">004</span><span class="t">Assistive technology designs<small>Hardware prototyping · co-design · hackathons</small></span><span aria-hidden="true" class="pm">+</span></summary>
+<div class="inner">
+<p>Hands-on builds made with and for the people who use them: three devices that help people rehab, read and play.</p>
+<div class="client stack">
+<div><h5>Upright arm sander for stroke rehab</h5><span class="role">Assistive Tech Hackathon, 2022</span><span class="yr">Community partner: Imago Rehab</span></div>
+<div class="proj"><div class="gallery"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" loading="lazy" src="img/sander-final.jpg"/><img alt="Finished sander: a laser-cut box riding on a wooden track" class="g-img" loading="lazy" src="img/sander-final.jpg"/><span class="g-count">1 / 3</span></div><p class="g-cap">Finished sander</p><div class="g-thumbs"><button aria-label="Show Finished sander" aria-pressed="true" class="g-t on" data-alt="Finished sander: a laser-cut box riding on a wooden track" data-cap="Finished sander" data-fit="" data-src="img/sander-final.jpg" type="button"><img alt="" loading="lazy" src="img/sander-final.jpg"/></button><button aria-label="Show Early sketches" aria-pressed="false" class="g-t" data-alt="Notebook sketches of an adjustable, portable handle" data-cap="Early sketches" data-fit="" data-src="img/sander-sketch.jpg" type="button"><img alt="" loading="lazy" src="img/sander-sketch.jpg"/></button><button aria-label="Show Building the track" aria-pressed="false" class="g-t" data-alt="Wooden track and broom-handle slider during fabrication" data-cap="Building the track" data-fit="" data-src="img/sander-build.jpg" type="button"><img alt="" loading="lazy" src="img/sander-build.jpg"/></button></div></div><div class="prose"><p class="lead">Stroke survivors with hemiplegia can fall into a “learned non-use” cycle, where the affected arm stops being used. Working with Imago Rehab, which provides occupational therapy by telehealth, our team of seven engineering, computer science, physics and OT students designed a tool that gives the arm a job.</p>
+<p>The upright sander slides along a track with friction, with adjustable resistance and an adjustable angle. We built the base and track from poplar and particle board and laser-cut the box and handles from birch. The box’s base comes off so weights can be added, and rubber pads add friction. I was the team’s only first-year student.</p>
+</div></div>
+</div>
+<div class="client stack">
+<div><h5>iPad mounting system</h5><span class="role">TATHACK, 2023</span><span class="yr">Co-designed with a wheelchair user</span></div>
+<div class="proj"><div class="gallery"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" loading="lazy" src="img/ipad-2.jpg"/><img alt="iPad case with the mount attached, next to a plain case" class="g-img" loading="lazy" src="img/ipad-2.jpg"/><span class="g-count">1 / 4</span></div><p class="g-cap">Attached to the case</p><div class="g-thumbs"><button aria-label="Show Attached to the case" aria-pressed="true" class="g-t on" data-alt="iPad case with the mount attached, next to a plain case" data-cap="Attached to the case" data-fit="" data-src="img/ipad-2.jpg" type="button"><img alt="" loading="lazy" src="img/ipad-2.jpg"/></button><button aria-label="Show Her existing mount" aria-pressed="false" class="g-t" data-alt="The existing wheelchair mount parts, with the connecting piece circled" data-cap="Her existing mount" data-fit="" data-src="img/ipad-4.jpg" type="button"><img alt="" loading="lazy" src="img/ipad-4.jpg"/></button><button aria-label="Show Mounting plate" aria-pressed="false" class="g-t" data-alt="Plastic mounting plate attached to the metal mount arm" data-cap="Mounting plate" data-fit="" data-src="img/ipad-3.jpg" type="button"><img alt="" loading="lazy" src="img/ipad-3.jpg"/></button><button aria-label="Show Side view" aria-pressed="false" class="g-t" data-alt="Side view of the iPad case held on the mount arm" data-cap="Side view" data-fit="" data-src="img/ipad-1.jpg" type="button"><img alt="" loading="lazy" src="img/ipad-1.jpg"/></button></div></div><div class="prose"><p class="lead">Our co-designer wanted to slide her iPad onto the mount already on her wheelchair, so she could read comfortably with the iPad attached. We prototyped on paper first, then built a plastic mounting plate that screws onto a protective iPad case and connects to her existing adjustable metal mount.</p>
+</div></div>
+</div>
+<div class="client stack">
+<div><h5>Wheelchair bowling ramp</h5><span class="role">Hardware prototyping</span><span class="yr">Recreation</span></div>
+<div class="proj"><div class="gallery"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" loading="lazy" src="img/bowling.jpg"/><img alt="3D model of a wheelchair beside a white bowling ramp frame" class="g-img fit" loading="lazy" src="img/bowling.jpg"/></div><p class="g-cap">3D model of the ramp</p></div><div class="prose"><p class="lead">A bowling ramp with custom angles and speeds, so more people can join in recreation.</p>
+</div></div>
+</div>
+</div>
+</details>
+<details class="item" id="p6">
+<summary><span class="no">005</span><span class="t">Playground Web Co.<small>Freelance web design · my side studio</small></span><span aria-hidden="true" class="pm">+</span></summary>
+<div class="inner">
+<div class="pg">
+<div>
+<div class="pg-logo"><svg aria-hidden="true" class="pg-mark" viewbox="0 0 40 40"><rect fill="#3ee08f" height="40" rx="11" width="40"></rect><path d="M16 12.5 28.5 20 16 27.5Z" fill="#15161b" stroke="#15161b" stroke-linejoin="round" stroke-width="3"></path></svg>Playground <span>Web Co.</span></div>
+<h4>Websites that are fun to use.</h4>
+<p>Playground Web Co. is the name I design websites under on the side. I bring the same human factors thinking I use in product work: clear navigation, content people can find, and a site the client can keep updating on their own.</p>
+</div>
+<div>
+<h4 style="margin-top:0">What I do</h4>
+<div class="svc"><span>Site design in Figma</span><span>Building in Wix</span><span>Original illustration</span><span>Donations and content tools</span><span>Ongoing site management</span></div>
+</div>
+</div>
+<div class="client">
+<div><h5>Give A Cake Bakery</h5><span class="role">Designed and built</span><span class="yr">2023 · Figma, Wix, Procreate</span></div>
+<div><p>Designed and built the website for a local nonprofit bakery, with original illustrations and an online platform for publishing content and accepting donations.</p><a href="https://www.giveacakebakery.org/" rel="noopener">Visit the website ↗</a></div>
+</div>
+<div class="client stack">
+<div><h5>Tufts Human Factors &amp; Ergonomics Society</h5><span class="role">Managed and updated</span><span class="yr">Figma, Wix</span></div>
+<div class="proj"><div class="gallery"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" loading="lazy" src="img/hfes-1.jpg"/><img alt="Website home page: We are THFES, with a What is Human Factors panel" class="g-img" loading="lazy" src="img/hfes-1.jpg"/><span class="g-count">1 / 3</span></div><p class="g-cap">Home page</p><div class="g-thumbs"><button aria-label="Show Home page" aria-pressed="true" class="g-t on" data-alt="Website home page: We are THFES, with a What is Human Factors panel" data-cap="Home page" data-fit="" data-src="img/hfes-1.jpg" type="button"><img alt="" loading="lazy" src="img/hfes-1.jpg"/></button><button aria-label="Show Career paths" aria-pressed="false" class="g-t" data-alt="Career paths page listing human factors job titles" data-cap="Career paths" data-fit="" data-src="img/hfes-2.jpg" type="button"><img alt="" loading="lazy" src="img/hfes-2.jpg"/></button><button aria-label="Show What is human factors?" aria-pressed="false" class="g-t" data-alt="HFES page titled What is Human Factors and Ergonomics" data-cap="What is human factors?" data-fit="" data-src="img/hfes-3.jpg" type="button"><img alt="" loading="lazy" src="img/hfes-3.jpg"/></button></div></div><div class="prose"><p class="lead">I managed the website for the Tufts Human Factors and Ergonomics Society, including pages explaining the field, campus facilities and career paths for human factors students.</p><a href="https://thfes.com/" rel="noopener">Visit the website ↗</a>
+</div></div>
+</div>
+</div>
+</details>
+<details class="item" id="p8">
+<summary><span class="no">006</span><span class="t">Interior design in Vectorworks<small>CAD · Vectorworks</small></span><span aria-hidden="true" class="pm">+</span></summary>
+<div class="inner">
+<div class="proj"><div class="gallery"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" loading="lazy" src="img/vw-furniture.jpg"/><img alt="Wireframe 3D models of a bed, sofa, dresser and table" class="g-img fit" loading="lazy" src="img/vw-furniture.jpg"/><span class="g-count">1 / 3</span></div><p class="g-cap">Furniture models</p><div class="g-thumbs"><button aria-label="Show Furniture models" aria-pressed="true" class="g-t on" data-alt="Wireframe 3D models of a bed, sofa, dresser and table" data-cap="Furniture models" data-fit="1" data-src="img/vw-furniture.jpg" type="button"><img alt="" loading="lazy" src="img/vw-furniture.jpg"/></button><button aria-label="Show Room in 3D" aria-pressed="false" class="g-t" data-alt="3D wireframe of a furnished room" data-cap="Room in 3D" data-fit="1" data-src="img/vw-room.jpg" type="button"><img alt="" loading="lazy" src="img/vw-room.jpg"/></button><button aria-label="Show Floor plan" aria-pressed="false" class="g-t" data-alt="Floor plan of a 10 by 10 foot room" data-cap="Floor plan" data-fit="1" data-src="img/vw-plan.jpg" type="button"><img alt="" loading="lazy" src="img/vw-plan.jpg"/></button></div></div><div class="prose">
+<p class="lead">3D furniture models and a 10-by-10-foot room layout, drawn in plan and in 3D.</p>
+</div></div>
+</div>
+</details>
+<details class="item" id="p9">
+<summary><span class="no">007</span><span class="t">Treehouse<small>Making · Design and build</small></span><span aria-hidden="true" class="pm">+</span></summary>
+<div class="inner">
+<div class="proj"><div class="gallery"><div class="g-stage"><img alt="" aria-hidden="true" class="g-blur" loading="lazy" src="img/tree-done.jpg"/><img alt="Finished treehouse platform with a branch railing, in winter" class="g-img" loading="lazy" src="img/tree-done.jpg"/><span class="g-count">1 / 4</span></div><p class="g-cap">Finished</p><div class="g-thumbs"><button aria-label="Show Finished" aria-pressed="true" class="g-t on" data-alt="Finished treehouse platform with a branch railing, in winter" data-cap="Finished" data-fit="" data-src="img/tree-done.jpg" type="button"><img alt="" loading="lazy" src="img/tree-done.jpg"/></button><button aria-label="Show The sketch" aria-pressed="false" class="g-t" data-alt="Pencil sketch of a multi-level treehouse" data-cap="The sketch" data-fit="" data-src="img/tree-sketch.jpg" type="button"><img alt="" loading="lazy" src="img/tree-sketch.jpg"/></button><button aria-label="Show Building" aria-pressed="false" class="g-t" data-alt="Jane drilling a board on a sawhorse" data-cap="Building" data-fit="" data-src="img/tree-build.jpg" type="button"><img alt="" loading="lazy" src="img/tree-build.jpg"/></button><button aria-label="Show Platform and holds" aria-pressed="false" class="g-t" data-alt="Jane working on the platform edge, with climbing holds on the tree" data-cap="Platform and holds" data-fit="" data-src="img/tree-climb.jpg" type="button"><img alt="" loading="lazy" src="img/tree-climb.jpg"/></button></div></div><div class="prose">
+<p class="lead">I designed a treehouse, starting with a pencil sketch, and built it: a platform spanning several trees, a ladder and climbing holds, and a railing woven from branches.</p>
+</div></div>
+</div>
+</details>
+<details class="item" id="p10">
+<summary><span class="no">008</span><span class="t">Data structures projects in C++<small>Code · Tufts CS 15 · 2023</small></span><span aria-hidden="true" class="pm">+</span></summary>
+<div class="inner">
+<div class="code-list">
+<div class="cc"><div class="file">MetroSim.cpp</div><b>Metro Simulator</b><small>C++ · 2023</small><p>Simulates a train moving along its route, picking up and dropping off passengers at each station, using a queue for waiting passengers.</p></div>
+<div class="cc"><div class="file">RPNCalc.cpp</div><b>CalcYouLater</b><small>C++ · 2023</small><p>A stack-based calculator that runs integer and boolean operations, accepts commands live, and opens and runs command files.</p></div>
+<div class="cc"><div class="file">HuffmanCoder.cpp</div><b>Zap</b><small>C++ · 2023</small><p>Compresses and decompresses text files with Huffman coding, reducing the number of bits needed to store them. Unit tested function by function.</p></div>
+<div class="cc"><div class="file">IndexBuilder.cpp</div><b>Gerp</b><small>C++ · 2023 · with Maya Kennedy</small><p>A search tool like grep: indexes every file in a folder and its subfolders, then finds any word with case-sensitive or case-insensitive search.</p></div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</section>
+<section class="play" id="play">
+<div class="wrap">
+<div>
+<p class="kicker">Take a break</p>
+<h2>Keep it under <em>2.5°</em></h2>
+<p>A tiny version of my game. The planet warms on its own. Plant trees to cool it down, and see if the squirrel can hold the line for 30 seconds.</p>
+</div>
+<div aria-label="Mini game" class="mg">
+<div class="mg-top">
+<div aria-live="off" class="temp" id="temp">1.50<small>°</small></div>
+<div class="mg-stats">Trees planted <b id="trees">0</b><br/>Time left <b id="time">30</b>s</div>
+</div>
+<div>
+<div aria-hidden="true" class="therm"><i id="bar"></i></div>
+<div aria-hidden="true" class="scale"><span>0°</span><span>point of no return: 2.5°</span></div>
+</div>
+<div class="field">
+<img alt="" class="sq" height="48" id="sq" src="img/squirrelmove1.png" width="48"/>
+<div aria-hidden="true" class="trees" id="forest"></div>
+<div class="msg" id="msg" role="status">Press Start, then plant trees to stay below 2.5°</div>
+</div>
+<div class="mg-btns">
+<button class="go" id="start" type="button">Start</button>
+<button disabled="" id="plant" type="button">🌲 Plant a tree</button>
+</div>
+</div>
+</div>
+</section>
+<section id="experience">
+<div class="wrap">
+<p class="kicker">Experience</p>
+<h2>Experience <em>so far</em></h2>
+<div class="exp">
+<article class="job">
+<div class="when">2024 – present<br/>Boston, MA</div>
+<div><h3>Warner Bros. Games</h3><p class="what">Product Manager</p></div>
+<p>Product manager on <em>Game of Thrones: Conquest</em>, a live free-to-play mobile strategy RPG. <a href="#product">See the highlight</a> for what I’ve worked on and the results.</p>
+</article>
+<article class="job">
+<div class="when">2023 – 2024<br/>Tel Aviv, Israel</div>
+<div><h3>Diggifi</h3><p class="what">Computer Science and Marketing Intern</p></div>
+<ul>
+<li>Wrote Python scripts to automate collection of government real estate sales and foreclosure records, growing the potential client list by 10%.</li>
+<li>Automated 10+ daily email campaigns and used A/B testing and UX data to lift conversion rates by 20%.</li>
+</ul>
+</article>
+<article class="job">
+<div class="when">2025 · GPA 3.9<br/>Dean’s List every semester</div>
+<div><h3>Tufts University</h3><p class="what">B.S. Human Factors Engineering, Computer Science minor</p></div>
+<p>Coursework included Data Structures, Advanced Engineering Psychology, Discrete Mathematics, Product Design and Game Design. I also served on the programming committee of Women in Technology, where I organized events with 30+ speakers for 600+ students and professionals and helped raise $20k, and I managed the Human Factors and Ergonomics Society website.</p>
+</article>
+</div>
+<dl class="skills">
+<div><dt>Programming</dt><dd>Python, C++, R, SQL, Java, HTML, LaTeX</dd></div>
+<div><dt>Product and data</dt><dd>Jira, Confluence, Looker, A/B testing, data visualization, roadmapping</dd></div>
+<div><dt>Design and CAD</dt><dd>Figma, Procreate, SolidWorks, Vectorworks, AutoCAD, Blender</dd></div>
+<div><dt>Other</dt><dd>Unity, GitHub, Microsoft Office, Spanish (proficient)</dd></div>
+</dl>
+<p class="aside">Outside of work: ski racing, hiking in the Northeast, tutoring STEM, hosting a show on WMFO radio, and building treehouses.</p>
+</div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap">
+<p class="kicker">Contact</p>
+<h2>Let’s <em>talk.</em></h2>
+<p>I’m open to new roles in product and technology. Email is the best way to reach me.</p>
+<a class="mail" href="mailto:janeschmelkin@gmail.com">janeschmelkin@gmail.com</a>
+<div class="links">
+<a class="btn" href="https://www.linkedin.com/in/janeschmelkin/" rel="noopener">LinkedIn ↗</a>
+<a class="btn" href="#">GitHub ↗</a>
+<a class="btn" href="#">Résumé (PDF)</a>
+</div>
+<p class="fine">© Jane Schmelkin</p>
+</div>
+</footer>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const links = [...document.querySelectorAll('nav a[data-for]')];
+  if ('IntersectionObserver' in window) {
+    const navIO = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.for === e.target.id));
+    }), {rootMargin: '-40% 0px -55% 0px'});
+    links.forEach(a => { const s = document.getElementById(a.dataset.for); if (s) navIO.observe(s); });
+  }
+  const stepStrip = (el, dir) => {
+    const f = el.firstElementChild; const w = f ? f.getBoundingClientRect().width + 14 : 300;
+    el.scrollBy({left: dir * w, behavior: reduce ? 'auto' : 'smooth'});
+  };
+  document.querySelectorAll('button[data-strip]').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.strip); if (el) stepStrip(el, +b.dataset.dir);
+  }));
+  ['cards', 'comic'].forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    el.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepStrip(el, -1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepStrip(el, 1); }
+    });
+  });
+  const cards = document.getElementById('cards');
+  let down = false, sx = 0, sl = 0, moved = false;
+  cards.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = cards.scrollLeft; });
+  window.addEventListener('pointermove', e => {
+    if (!down) return; const dx = e.clientX - sx;
+    if (Math.abs(dx) > 5) { moved = true; cards.classList.add('drag'); cards.scrollLeft = sl - dx; }
+  });
+  window.addEventListener('pointerup', () => { if (!down) return; down = false; cards.classList.remove('drag'); });
+  cards.addEventListener('dragstart', e => e.preventDefault());
+  const openItem = id => {
+    const d = document.getElementById(id);
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }
+  };
+  cards.addEventListener('click', e => {
+    const a = e.target.closest('a.pc'); if (!a) return;
+    e.preventDefault(); if (moved) { moved = false; return; }
+    openItem(a.getAttribute('href').slice(1));
+  });
+  const fromHash = () => { const h = location.hash.slice(1); if (/^(p\d+|fid)$/.test(h)) openItem(h); };
+  window.addEventListener('hashchange', fromHash); fromHash();
+
+  /* galleries */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.g-t'); if (!t) return;
+    const g = t.closest('.gallery'); const img = g.querySelector('.g-img'); const blur = g.querySelector('.g-blur');
+    const thumbs = [...g.querySelectorAll('.g-t')]; const i = thumbs.indexOf(t);
+    thumbs.forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t ? 'true' : 'false'); });
+    const apply = () => {
+      img.src = t.dataset.src; img.alt = t.dataset.alt; img.classList.toggle('fit', !!t.dataset.fit);
+      if (blur) blur.src = t.dataset.src;
+      const cap = g.querySelector('.g-cap'); if (cap) cap.textContent = t.dataset.cap;
+      const c = g.querySelector('.g-count'); if (c) c.textContent = (i + 1) + ' / ' + thumbs.length;
+      img.classList.remove('swap');
+    };
+    if (reduce) apply(); else { img.classList.add('swap'); setTimeout(apply, 180); }
+  });
+  const $ = id => document.getElementById(id);
+  const tempEl = $('temp'), bar = $('bar'), treesEl = $('trees'), timeEl = $('time'), msg = $('msg'), forest = $('forest'), sq = $('sq'), start = $('start'), plant = $('plant');
+  let t = 1.5, trees = 0, left = 30, timer = null, clock = null;
+  const draw = () => {
+    tempEl.firstChild.nodeValue = t.toFixed(2);
+    bar.style.width = Math.min(100, t / 2.5 * 100) + '%'; bar.parentNode.classList.toggle('hot', t >= 2.2);
+    treesEl.textContent = trees; timeEl.textContent = left;
+  };
+  const end = won => {
+    clearInterval(timer); clearInterval(clock); timer = clock = null;
+    plant.disabled = true; start.disabled = false; start.textContent = 'Play again';
+    msg.hidden = false;
+    msg.textContent = won ? 'You held it at ' + t.toFixed(2) + '° with ' + trees + ' trees. The squirrel thanks you!' : 'Past 2.5°. The planet overheated. Try again?';
+    start.focus();
+  };
+  start.addEventListener('click', () => {
+    t = 1.5; trees = 0; left = 30; forest.textContent = ''; sq.style.left = '6%';
+    msg.hidden = true; start.disabled = true; plant.disabled = false; draw(); plant.focus();
+    timer = setInterval(() => {
+      t += 0.035 + (30 - left) * 0.0016;
+      if (t >= 2.5) { t = 2.5; draw(); end(false); return; }
+      draw();
+    }, 250);
+    clock = setInterval(() => {
+      left -= 1; draw(); sq.style.left = (6 + (30 - left) * 2.4) + '%';
+      if (left <= 0) end(true);
+    }, 1000);
+  });
+  plant.addEventListener('click', () => {
+    if (!timer) return;
+    trees += 1; t = Math.max(0, t - 0.12);
+    if (forest.childElementCount < 14) { const s = document.createElement('span'); s.textContent = '🌲'; forest.appendChild(s); }
+    draw();
+  });
+  draw();
+}
+</script>
+</body>
+</html>
